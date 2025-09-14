@@ -1,0 +1,25 @@
+@use '../abstracts/variables' as v;
+
+.whole-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: stretch;
+}
+
+.container {
+  width: 100%;
+  height: 100vh;
+}
+
+.block-section {
+  width: 100%;
+  height: auto;
+  background-color: v.$color-grey-100;
+}
+
+@media (min-width: 1120px) {
+  .container {
+    margin-left: 320px;
+  }
+}

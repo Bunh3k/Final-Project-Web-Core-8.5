@@ -1,0 +1,94 @@
+@use '../abstracts/variables' as v;
+
+.prices-block__section {
+  .block__text {
+    padding-left: 1rem;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+    color: v.$color-text;
+    margin-top: 1rem;
+    margin-bottom: 50px;
+  }
+
+  .block__commercial {
+    width: 192px;
+    height: 55px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-left: 1rem;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+    color: v.$color-text;
+    margin-bottom: 50px;
+
+    &--btn {
+      position: absolute;
+      bottom: 0;
+      right: 55px;
+    }
+  }
+}
+
+.container__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1rem;
+  letter-spacing: 0px;
+  color: v.$color-grey-500;
+
+  .container__footer--text-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  span {
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+}
+
+@media (min-width: 768px) {
+  .prices-block__section {
+    .block__text {
+      padding-left: 32px;
+      margin-bottom: 1rem;
+    }
+
+    .block__commercial {
+      padding-left: 32px;
+      width: 330px;
+
+      &--btn {
+        position: initial;
+        display: flex;
+        margin-left: auto;
+      }
+    }
+  }
+
+  .container__footer {
+    border-top: 1px solid v.$color-mint;
+    height: 65px;
+    flex-direction: row;
+    justify-content: space-between;
+
+    .container__footer--text-container {
+      display: flex;
+      align-items: flex-start;
+      padding-left: 30px;
+    }
+
+    .container__footer--text {
+      padding-right: 30px;
+    }
+  }
+}

@@ -1,0 +1,104 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.swiper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+
+  &-wrapper {
+    display: flex;
+    margin: 1rem 1rem 2rem;
+  }
+
+  &-slide {
+    width: 240px;
+    height: 72px;
+    border: 1px solid v.$border-color;
+    border-radius: 6px;
+    background-color: v.$color-white;
+    @include m.flex-between-center;
+    padding: 0 1rem;
+
+    &:first-child {
+      margin-left: 1rem;
+    }
+
+    &:last-child {
+      margin-right: 1rem;
+    }
+
+    &-button {
+      border: none;
+      background-color: transparent;
+      cursor: pointer;
+    }
+  }
+
+  @media (min-width: 768px) {
+    & {
+      display: none;
+    }
+  }
+}
+
+.repair-block__section {
+  .swiper-slide {
+    display: flex;
+    flex-direction: row;
+    height: 160px;
+
+    span {
+      font-weight: 500;
+      font-size: 1rem;
+      align-self: flex-start;
+      margin-top: 1rem;
+    }
+
+    button {
+      align-self: flex-end;
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+.prices-block__section {
+  .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: flex-start;
+    width: 260px;
+    height: 200px;
+
+    .swiper-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .swiper-label {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 1rem;
+      letter-spacing: 0px;
+      color: v.$color-grey-500;
+    }
+
+    span {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: 0.2px;
+      color: v.$color-text;
+    }
+
+    button {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+    }
+  }
+}

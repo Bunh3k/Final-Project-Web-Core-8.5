@@ -1,0 +1,13 @@
+@use '../abstracts/variables' as v;
+
+button {
+  border: none;
+  background-color: transparent;
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.services__btn:hover {
+  background-color: v.$color-white;
+}

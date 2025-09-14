@@ -1,0 +1,91 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.nav {
+  @include m.flex-between-center;
+  background-color: v.$color-white;
+  height: 88px;
+  padding: 0 16px;
+  border-bottom: 1px solid v.$color-mint;
+
+  @media (min-width: 1120px) {
+    display: none;
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 2px;
+      height: 32px;
+      background-color: v.$border-color;
+      margin-left: 5px;
+    }
+
+    .divider {
+      display: none;
+    }
+
+    .icon-btn:nth-of-type(2) {
+      height: 50px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    & {
+      padding: 0 2rem;
+    }
+
+    &__left {
+      &::after {
+        display: none;
+      }
+
+      .divider {
+        display: block;
+        width: 2px;
+        height: 32px;
+        background-color: v.$border-color;
+      }
+    }
+  }
+
+  &__middle {
+    display: none;
+  }
+  &__right {
+    @include m.flex-between-center;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    &__side {
+      display: flex;
+      gap: 1rem;
+    }
+    &__middle {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 2px;
+        height: 32px;
+        background-color: v.$border-color;
+      }
+    }
+  }
+
+  @media (min-width: 1120px) {
+    &__side {
+      display: flex;
+      gap: 1rem;
+    }
+  }
+}

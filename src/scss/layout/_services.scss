@@ -1,0 +1,199 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.services {
+  background-color: v.$color-grey-100;
+  height: auto;
+  width: 100%;
+
+  &__top {
+    padding-top: 24px;
+  }
+
+  &__header {
+    h1 {
+      font-weight: 700;
+      font-size: 28px;
+      padding: 0 12px;
+      border-left: 4px solid v.$color-accent;
+    }
+
+    &--action {
+      button,
+      a {
+        display: none;
+      }
+    }
+  }
+
+  &__control {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 16px;
+    margin: 1rem;
+    scrollbar-width: thin;
+
+    .services__btn {
+      flex: 0 0 auto;
+      height: 40px;
+      padding: 0 1rem;
+      border-radius: 6px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 500;
+      color: v.$color-grey-500;
+      transition: all 0.3s ease;
+      margin-left: 1rem;
+
+      &:first-child {
+        width: 250px;
+        background-color: v.$color-white;
+        border: 2px solid v.$color-light-blue;
+        text-align: left;
+        margin: 0;
+      }
+    }
+  }
+
+  @media (min-width: 768px) {
+    &__header {
+      h1 {
+        padding: 0 2rem;
+      }
+    }
+
+    &__control {
+      margin: 1.5rem;
+      justify-content: flex-start;
+      align-items: center;
+
+      .services__btn:first-child {
+        margin-left: 1rem;
+      }
+    }
+  }
+
+  @media (min-width: 1120px) {
+    &__header {
+      @include m.flex-between-center;
+
+      h1 {
+        padding: 0 32px;
+      }
+
+      &--action {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        width: 40%;
+
+        a {
+          display: block;
+          text-decoration: none;
+          color: v.$color-text;
+          font-weight: 500;
+          font-size: 1rem;
+          letter-spacing: -0.2px;
+        }
+
+        button {
+          display: flex;
+          margin-left: 1rem;
+          margin-right: 2rem;
+        }
+      }
+    }
+
+    &__control {
+      flex-wrap: wrap;
+      gap: 24px;
+      overflow: visible;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    padding-bottom: 35px;
+  }
+
+  &__intro {
+    margin-left: 1rem;
+
+    p {
+      width: 90%;
+      letter-spacing: 0.2px;
+      line-height: 20px;
+      font-weight: 400;
+      font-size: 14px;
+    }
+
+    span {
+      @extend p;
+      display: none;
+    }
+
+    &--more {
+      display: flex;
+      height: 24px;
+      gap: 8px;
+      margin: 1rem 0;
+
+      span {
+        display: inline-block;
+        font-weight: 500;
+        font-size: 1rem;
+        line-height: 24px;
+        letter-spacing: -0.2px;
+        text-decoration: none;
+        color: v.$color-text;
+      }
+    }
+  }
+
+  .cps-img {
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    &__body {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    &__intro {
+      p {
+        margin-bottom: 10px;
+      }
+
+      span:first-of-type {
+        display: block;
+      }
+    }
+
+    .cps-img {
+      margin-right: 25px;
+      width: 100%;
+      border-radius: 6px;
+    }
+  }
+
+  @media (min-width: 1120px) {
+    &__intro {
+      margin-left: 34px;
+      font-weight: 400;
+      line-height: 20px;
+      letter-spacing: 0.2px;
+      font-size: 14px;
+
+      span {
+        display: block;
+      }
+    }
+  }
+}
