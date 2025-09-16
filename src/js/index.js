@@ -1,15 +1,19 @@
 import '../scss/style.scss'
 
-var swiper = new Swiper('.mySwiper', {
-  slidesPerView: 'auto',
-  centeredSlides: true,
-  centeredSlidesBounds: true,
-  spaceBetween: 16,
-  pagination: {
-    el: '.swiper-pagination',
-    clickable: true
-  }
-})
+const screenWidth = window.innerWidth
+
+if (screenWidth < 768) {
+  var swiper = new Swiper('.mySwiper', {
+    slidesPerView: 'auto',
+    centeredSlides: true,
+    centeredSlidesBounds: true,
+    spaceBetween: 16,
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true
+    }
+  })
+}
 
 // brands part
 const readMore = document.querySelector('.read-more')
